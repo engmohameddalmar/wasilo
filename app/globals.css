@@ -1,0 +1,98 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme variables */
+:root {
+  color-scheme: light;
+
+  --bg: 242 245 255;
+  --surface: 255 255 255;
+  --soft: 220 228 255;
+  --ink: 11 18 32;
+  --muted: 75 88 120;
+  --line: 204 214 240;
+  --brand: 37 99 235;
+  --brand-fg: 255 255 255;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: 8 12 24;
+  --surface: 14 20 38;
+  --soft: 20 30 60;
+  --ink: 232 238 252;
+  --muted: 150 160 186;
+  --line: 33 44 74;
+  --brand: 96 165 250;
+  --brand-fg: 8 14 28;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg text-ink font-body antialiased;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-display tracking-tight;
+}
+
+/* Accessibility */
+:focus-visible {
+  outline: 2px solid rgb(var(--brand));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgb(var(--brand) / 0.25);
+}
+
+/* Decorative background */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(var(--line) / 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.55) 1px, transparent 1px);
+
+  background-size: 56px 56px;
+
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 0%,
+    #000 30%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 0%,
+    #000 30%,
+    transparent 100%
+  );
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
